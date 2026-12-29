@@ -1,0 +1,123 @@
+.cover {
+  --inset: 3.594%;
+  position: relative;
+  aspect-ratio: 1920 / 1080;
+  overflow: hidden;
+  color: white;
+  background: var(--teal) url("../../assets/images/div1/sky-desktop.svg") center / 100% 100% no-repeat;
+}
+
+.cover__title, .cover__subtitle {
+  position: absolute;
+  left: var(--inset);
+  white-space: nowrap;
+}
+
+.cover__title {
+  top: 20.741%;
+  font-size: 7.34375cqw;
+  line-height: calc(151 / 141);
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+
+.cover__title span { color: var(--sun); }
+
+.cover__subtitle {
+  top: 52.685%;
+  font-size: 2.1875cqw;
+  line-height: calc(55 / 42);
+  letter-spacing: -.02em;
+}
+
+.cover__fish, .cover__plane {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.cover__plane {
+  left: 54.79%;
+  top: 11.623%;
+  width: 39.808%;
+  transform-origin: center;
+}
+
+.cover__fish--violet { left: 52.858%; top: 12.779%; width: 7.871%; --delay: -2s; }
+.cover__fish--gold   { left: 47.179%; top: 10.821%; width: 4.496%; --delay: -4.7s; }
+.cover__fish--blue   { left: 76.41%; top: 69.905%; width: 9.055%; --delay: -1.2s; }
+.cover__fish--coral  { left: 8.74%; top: 65.879%; width: 24.171%; --delay: -.3s; }
+
+@media (max-width: 1100px) {
+  .cover {
+    --inset: 5.755%;
+    aspect-ratio: 834 / 1194;
+    background-image: url("../../assets/images/div1/sky-tablet.svg");
+  }
+
+  .cover__title {
+    top: 13.065%;
+    font-size: 12.71cqw;
+    line-height: calc(112 / 106);
+  }
+
+  .cover__subtitle {
+    top: 34.171%;
+    font-size: 3.597cqw;
+    line-height: calc(41 / 30);
+  }
+
+  .cover__plane        { left: 23.993%; top: 39.71%; width: 67.729%; }
+  .cover__fish--violet { left: 52.427%; top: 6.314%; width: 13.327%; }
+  .cover__fish--gold   { left: 42.446%; top: 4.623%; width: 7.674%; }
+  .cover__fish--blue   { left: 68.106%; top: 81.24%; width: 17.866%; }
+  .cover__fish--coral  { left: 6.61%; top: 47.249%; width: 24.59%; }
+}
+
+@media (max-width: 600px) {
+  .cover {
+    --inset: 5.867%;
+    aspect-ratio: 375 / 812;
+    background-image: url("../../assets/images/div1/sky-phone.svg");
+  }
+
+  .cover__title {
+    top: 12.562%;
+    font-size: 13.067cqw;
+    line-height: calc(53 / 49);
+  }
+
+  .cover__subtitle {
+    top: 27.833%;
+    font-size: 4.8cqw;
+    line-height: calc(25 / 18);
+  }
+
+  .cover__plane        { left: 16.408%; top: 43.294%; width: 75.197%; }
+  .cover__fish--violet { left: 52.59%; top: 5.406%; width: 15.442%; }
+  .cover__fish--gold   { left: 40.533%; top: 4.077%; width: 9.067%; }
+  .cover__fish--blue   { left: 66.667%; top: 76.601%; width: 21.067%; }
+  .cover__fish--coral  { left: 6.793%; top: 38.303%; width: 27.108%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover__plane { animation: bank 8s ease-in-out infinite; }
+  .cover__pupil {
+    transform-box: fill-box;
+    animation: glance 7s ease-in-out var(--delay) infinite;
+  }
+}
+
+@keyframes bank {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes glance {
+  0%, 16%, 89%, 100% { transform: translate(0); }
+  25%, 42% { transform: translate(26%, 14%); }
+  54%, 62% { transform: translate(11%, 29%); }
+  71%, 78% { transform: translate(-10%, 12%); }
+}

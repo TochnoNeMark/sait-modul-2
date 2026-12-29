@@ -1,0 +1,395 @@
+/* Иллюминаторы */
+.views {
+  display: grid;
+  aspect-ratio: 1920 / 1080;
+  grid-template-rows: 27.2222% 1fr;
+  background: var(--sky);
+}
+
+.views h2 {
+  color: black;
+  align-self: start;
+  margin: 4.4792cqw 0 0 6.5104%;
+  font-size: 3.3333cqw;
+  line-height: 1.296875;
+  font-weight: 700;
+}
+
+.portholes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-inline: 11.5625%;
+}
+
+.porthole {
+  position: relative;
+  flex: none;
+  width: 27.10027%;
+  aspect-ratio: 400 / 491;
+  border-radius: 26.25% / 21.385%;
+  overflow: hidden;
+  background-color: white;
+  isolation: isolate;
+}
+
+.panorama, .blind, .gaze, .swimmer, .water {
+  position: absolute;
+  inset: 0;
+}
+
+/* Кнопка открытия сбрасывает только свою форму. */
+.blind {
+  z-index: 1;
+  background: url("../../assets/images/div4/blind.svg") center / 100% 100% no-repeat;
+  top: -81.2627%;
+  bottom: auto;
+  height: 100%;
+  transition: transform .6s cubic-bezier(.45, 0, .25, 1);
+}
+
+.blind label, .blind button {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 18.7373%;
+  padding: 0;
+  border: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.blind button, .blind-switch:checked + .blind label {
+  display: none;
+}
+
+.blind-switch:checked + .blind {
+  transform: translateY(81.2627%);
+}
+
+.blind-switch:checked + .blind button {
+  display: block;
+}
+
+.blind-switch:checked,
+.panorama input[type="checkbox"]:checked {
+  visibility: hidden;
+}
+
+.blind-switch:checked ~ .panorama {
+  visibility: hidden;
+  pointer-events: none;
+  interactivity: inert;
+  transition: visibility 0s .6s;
+}
+
+.blind-switch:focus-visible + .blind label::after,
+.blind button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 73% 30% 2%;
+  outline: 3px solid var(--sun);
+  border-radius: 999px;
+}
+
+/* Рыбы перехватывают клик лишь по силуэту, в остальных местах видна сетка. */
+.gaze {
+  display: grid;
+  grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+}
+
+.swimmer, .water {
+  pointer-events: none;
+}
+
+.water, .swimmer svg, .coconut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.swimmer svg, .coconut svg {
+  overflow: visible;
+}
+
+.blind-switch:not(:checked) ~ .panorama .swimmer input:not(:checked) + svg > g {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.panorama input:focus-visible + svg > g {
+  stroke: black;
+  stroke-width: 2;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 3px var(--sun));
+}
+
+.swimmer--blue {
+  --eye-x: 301;
+  --eye-y: 204;
+  --offset-x: -2.6px;
+  --offset-y: 4.3px;
+  --travel: 3.8px;
+  --swim-x: 130%;
+  --swim-y: 130%;
+}
+
+.swimmer--green {
+  --eye-x: 275;
+  --eye-y: 333;
+  --offset-x: -4.5px;
+  --offset-y: 2.2px;
+  --travel: 3.8px;
+  --swim-x: -168%;
+  --swim-y: -144%;
+}
+
+.swimmer--red {
+  --eye-x: 40;
+  --eye-y: 219;
+  --offset-x: -.5px;
+  --offset-y: 3.2px;
+  --travel: 2.8px;
+  --swim-x: 190%;
+  --swim-y: 78%;
+}
+
+.swimmer--pink {
+  --eye-x: 144;
+  --eye-y: 341;
+  --offset-x: -2.4px;
+  --offset-y: -2.5px;
+  --travel: 2.7px;
+  --swim-x: 85%;
+  --swim-y: -145%;
+}
+
+.swimmer .pupil {
+  transition: transform .16s ease-out;
+}
+
+@media (hover: hover) {
+  /* Центры ячеек в координатах иллюминатора 400 × 491. */
+  .panorama:has(.gaze i:nth-child(10n+1):hover) { --x: 20; }
+  .panorama:has(.gaze i:nth-child(10n+2):hover) { --x: 60; }
+  .panorama:has(.gaze i:nth-child(10n+3):hover) { --x: 100; }
+  .panorama:has(.gaze i:nth-child(10n+4):hover) { --x: 140; }
+  .panorama:has(.gaze i:nth-child(10n+5):hover) { --x: 180; }
+  .panorama:has(.gaze i:nth-child(10n+6):hover) { --x: 220; }
+  .panorama:has(.gaze i:nth-child(10n+7):hover) { --x: 260; }
+  .panorama:has(.gaze i:nth-child(10n+8):hover) { --x: 300; }
+  .panorama:has(.gaze i:nth-child(10n+9):hover) { --x: 340; }
+  .panorama:has(.gaze i:nth-child(10n):hover) { --x: 380; }
+
+  .panorama:has(.gaze i:nth-child(-n+10):hover) { --y: 25; }
+  .panorama:has(.gaze i:nth-child(n+11):nth-child(-n+20):hover) { --y: 74; }
+  .panorama:has(.gaze i:nth-child(n+21):nth-child(-n+30):hover) { --y: 123; }
+  .panorama:has(.gaze i:nth-child(n+31):nth-child(-n+40):hover) { --y: 172; }
+  .panorama:has(.gaze i:nth-child(n+41):nth-child(-n+50):hover) { --y: 221; }
+  .panorama:has(.gaze i:nth-child(n+51):nth-child(-n+60):hover) { --y: 270; }
+  .panorama:has(.gaze i:nth-child(n+61):nth-child(-n+70):hover) { --y: 319; }
+  .panorama:has(.gaze i:nth-child(n+71):nth-child(-n+80):hover) { --y: 368; }
+  .panorama:has(.gaze i:nth-child(n+81):nth-child(-n+90):hover) { --y: 417; }
+  .panorama:has(.gaze i:nth-child(n+91):hover) { --y: 466; }
+
+  .panorama:has(.swimmer--blue:hover)  { --x: 300; --y: 171; }
+  .panorama:has(.swimmer--green:hover) { --x: 340; --y: 416; }
+  .panorama:has(.swimmer--red:hover)   { --x: 20;  --y: 219; }
+  .panorama:has(.swimmer--pink:hover)  { --x: 100; --y: 416; }
+
+  .panorama:hover .pupil {
+    --angle: atan2(calc(var(--y) - var(--eye-y)), calc(var(--x) - var(--eye-x)));
+    transform: translate(
+      calc(var(--offset-x) + cos(var(--angle)) * var(--travel)),
+      calc(var(--offset-y) + sin(var(--angle)) * var(--travel))
+    );
+  }
+}
+
+.swimmer input:checked + svg {
+  animation: swim-away 1.3s cubic-bezier(.38, 0, .48, 1) forwards;
+}
+
+@keyframes swim-away {
+  0% { transform: none; }
+  13% { transform: rotate(-3deg); }
+  55% { transform: translate(calc(var(--swim-x) * .45), calc(var(--swim-y) * .4)) rotate(4deg); }
+  100% { transform: translate(var(--swim-x), var(--swim-y)); }
+}
+
+/* Кокосы. У крайних меток зона касания расширена в стороны. */
+.porthole--ship .panorama {
+  background: url("../../assets/images/div4/ship.svg") center / 100% 100% no-repeat;
+}
+
+.coconut {
+  position: absolute;
+  width: 5.5%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.coconut::before {
+  content: "";
+  position: absolute;
+  inset: -80% -20% -17%;
+}
+
+.coconut--left {
+  left: 2.5%;
+  top: 43.3809%;
+  --drop-x: 34px;
+  --drop-y: 129px;
+}
+
+.coconut--left::before { left: -45%; }
+
+.coconut--center {
+  z-index: 1;
+  left: 7.75%;
+  top: 45.4175%;
+  --drop-x: 49px;
+  --drop-y: 119px;
+}
+
+.coconut--center::before { inset: -10% -30% -95%; }
+
+.coconut--right {
+  left: 12.5%;
+  top: 43.1772%;
+  --drop-x: 67px;
+  --drop-y: 130px;
+}
+
+.coconut--right::before { right: -85%; }
+
+.coconut:has(:checked) {
+  pointer-events: none;
+}
+
+.coconut input:checked + svg g {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coconut-fall .9s ease-in forwards;
+}
+
+@keyframes coconut-fall {
+  0% { transform: none; }
+  62% {
+    transform: translate(calc(var(--drop-x) * .76), var(--drop-y)) rotate(95deg);
+    animation-timing-function: ease-out;
+  }
+  81% {
+    transform: translate(calc(var(--drop-x) * .89), calc(var(--drop-y) - 13px)) rotate(128deg);
+    animation-timing-function: ease-in;
+  }
+  100% { transform: translate(var(--drop-x), var(--drop-y)) rotate(159deg); }
+}
+
+/* Вся группа окон занимает одну позицию Tab. Внутри работают стрелки. */
+.porthole--city .panorama {
+  background: #282382 url("../../assets/images/div4/night.svg") center / 100% 100% no-repeat;
+}
+
+.night-lights {
+  position: absolute;
+  left: 4.205%;
+  top: 45.59%;
+  width: 61.0983%;
+  height: 52.0145%;
+  display: grid;
+  grid-template: repeat(4, 16.568%) / repeat(6, 9.9525%);
+  justify-content: space-between;
+  align-content: space-between;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.night-lights input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  background: var(--light);
+  touch-action: manipulation;
+}
+
+.night-lights .lit { --light: #ece4bd; --flash: #5751c0; }
+.night-lights .dim { --light: #5751c0; --flash: #ece4bd; }
+
+.night-lights input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .night-lights input:hover { background: var(--flash); }
+}
+
+.night-lights input:is(:active, :focus-visible) {
+  background: var(--flash);
+}
+
+@media (hover: none) {
+  .night-lights input:not(:active) { transition: background-color .18s ease-out; }
+}
+
+@media (max-width: 1100px) {
+  .views {
+    aspect-ratio: 834 / 516;
+    grid-template-rows: 30.6202% 1fr;
+  }
+
+  .views h2 {
+    margin: 6.355cqw 0 0 5.7554%;
+    font-size: 4.9161cqw;
+    line-height: 1.2683;
+    letter-spacing: -.03em;
+  }
+
+  .portholes { margin-inline: 5.7554%; }
+  .porthole { width: 30.3523%; }
+}
+
+@media (max-width: 600px) {
+  .views {
+    aspect-ratio: 375 / 921;
+    grid-template-rows: 12.2693% 1fr;
+    background: var(--sky) url("../../assets/images/div4/sky-path.svg") center / 100% 100% no-repeat;
+  }
+
+  .views h2 {
+    margin: 11.7333cqw 0 0 6.4%;
+    font-size: 7.4667cqw;
+    line-height: 1.2857;
+  }
+
+  .portholes {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8.352cqw;
+    margin-inline: 6.4%;
+  }
+
+  .porthole { width: 58.7156%; }
+  .porthole--ship { align-self: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blind, .blind-switch:checked ~ .panorama, .swimmer .pupil { transition: none; }
+  .swimmer input:checked + svg { animation: none; visibility: hidden; }
+  .coconut input:checked + svg g {
+    animation: none;
+    transform: translate(var(--drop-x), var(--drop-y)) rotate(159deg);
+  }
+}

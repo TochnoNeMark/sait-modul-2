@@ -1,0 +1,260 @@
+.landing {
+  --runway: url("../../assets/images/div5/runway-desktop.svg");
+  --aircraft: url("../../assets/images/div5/plane-desktop.svg");
+  --art-height: 56.25cqw;
+  --slope: .578624;
+  --axis-x: 27.73cqw;
+  --axis-y: 12.242cqw;
+  --axis-limit: 39svh;
+  --plane-width: min(26.947cqw, 90svh);
+  --plane-height: calc(var(--plane-width) * .75833);
+  color: white;
+}
+
+.landing__stage {
+  /* Центр самолёта проходит через опорную точку на диагонали из макета. */
+  --stage-height: min(var(--art-height), 100svh);
+  --extra: max(0px, var(--stage-height) - var(--art-height));
+  --shift: calc(min(0px, var(--axis-limit) - var(--axis-y)) + .65 * var(--extra));
+  --origin-y: calc(var(--axis-y) + var(--shift) - var(--axis-x) * var(--slope));
+
+  /* Оставляем нос в кадре у правой или нижней границы полосы. */
+  --to-right: calc(97cqw - var(--plane-width) / 2);
+  --to-bottom: calc(.975 * var(--stage-height) - var(--plane-height) / 2 - var(--origin-y));
+  --finish-x: min(var(--to-right), var(--to-bottom) / var(--slope));
+  --finish-y: calc(var(--finish-x) * var(--slope));
+
+  position: relative;
+  height: var(--stage-height);
+  overflow: hidden;
+  /* В SVG оставлен запас в четверть ширины сверху и снизу для высоких окон. */
+  background: var(--teal) var(--runway) center calc(var(--shift) - 25cqw) / 100% auto no-repeat;
+}
+
+.landing__title {
+  position: absolute;
+  right: 6.40625%;
+  top: calc(4.815% + .16 * var(--extra));
+  font-size: min(6.667cqw, 18svh);
+  line-height: calc(166 / 128);
+  text-align: right;
+  font-weight: 700;
+}
+
+.landing__roll {
+  position: absolute;
+  top: var(--origin-y);
+  left: 0;
+  translate: -50% -50%;
+  width: var(--plane-width);
+  height: var(--plane-height);
+  transform: translate(var(--finish-x), var(--finish-y));
+  pointer-events: none;
+}
+
+.landing__plane, .landing__shadow {
+  position: absolute;
+  inset: 0;
+  background: var(--aircraft) center / contain no-repeat;
+}
+
+.landing__shadow {
+  filter: brightness(0);
+  opacity: 0;
+}
+
+.landing__start, .landing__control { display: none; }
+
+@media (max-width: 1100px) {
+  .landing {
+    --runway: url("../../assets/images/div5/runway-tablet.svg");
+    --art-height: 77.338cqw;
+    --axis-x: 38.675cqw;
+    --axis-y: 32.485cqw;
+    --axis-limit: 48svh;
+    --plane-width: min(44.667cqw, 90svh);
+  }
+
+  .landing__title {
+    right: 5.755%;
+    top: calc(6.667% + .16 * var(--extra));
+    margin-right: .04em;
+    font-size: min(9.832cqw, 15svh);
+    line-height: calc(91 / 82);
+    letter-spacing: -.04em;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing {
+    --runway: url("../../assets/images/div5/runway-phone.svg");
+    --aircraft: url("../../assets/images/div5/plane-phone.svg");
+    --art-height: 129.333cqw;
+    --slope: .782824;
+    --axis-x: 39.858cqw;
+    --axis-y: 68.212cqw;
+    --axis-limit: 54svh;
+    --plane-width: min(56.419cqw, 78svh);
+    --plane-height: calc(var(--plane-width) * .889824);
+  }
+
+  .landing__title {
+    right: 6.4%;
+    top: calc(7.01% + .16 * var(--extra));
+    font-size: min(13.867cqw, 12svh);
+    line-height: calc(58 / 52);
+  }
+}
+
+/* 72 кадра с замедлением на последних метрах и остановкой в конце полосы. */
+@keyframes roll {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(36, end);
+  }
+  50% {
+    transform: translate(calc(.66 * var(--finish-x)), calc(.66 * var(--finish-y)));
+    animation-timing-function: steps(18, end);
+  }
+  75% {
+    transform: translate(calc(.91 * var(--finish-x)), calc(.91 * var(--finish-y)));
+    animation-timing-function: steps(12, end);
+  }
+  91.667% {
+    transform: translate(calc(.989 * var(--finish-x)), calc(.989 * var(--finish-y)));
+    animation-timing-function: steps(5, end);
+  }
+  98.611%, 100% { transform: translate(var(--finish-x), var(--finish-y)); }
+}
+
+@keyframes descend {
+  0% {
+    transform: translateY(-30%) rotate(-7deg);
+    animation-timing-function: steps(20, end);
+  }
+  27.778% {
+    transform: translateY(0) rotate(0);
+    animation-timing-function: steps(3, end);
+  }
+  31.944% {
+    transform: translateY(-5%) rotate(-2deg);
+    animation-timing-function: steps(3, end);
+  }
+  36.111%, 100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes approach-shadow {
+  0% {
+    transform: translateY(12%) scale(.86);
+    opacity: .14;
+    animation-timing-function: steps(20, end);
+  }
+  27.778% {
+    transform: translateY(1%) scale(1);
+    opacity: .32;
+    animation-timing-function: steps(3, end);
+  }
+  31.944% {
+    transform: translateY(3%) scale(.98);
+    opacity: .26;
+    animation-timing-function: steps(3, end);
+  }
+  36.111%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+}
+
+@keyframes farewell {
+  0% { opacity: 0; }
+  62.5% { opacity: 0; animation-timing-function: steps(15, end); }
+  83.333%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing__roll { --frames: roll; }
+  .landing__shadow { --frames: approach-shadow; }
+  .landing__plane { --frames: descend; }
+  .landing__title { --frames: farewell; }
+
+  .landing :is(.landing__roll, .landing__plane, .landing__shadow, .landing__title) {
+    animation: var(--frames) 6s steps(1, end) both;
+  }
+
+  @supports (view-timeline-name: --arrival) and (animation-timeline: --arrival) and (animation-range: entry 18% contain 99%) {
+    .landing {
+      view-timeline-name: --arrival;
+      --entry: 18%;
+      --runout: 120svh;
+    }
+
+    /* В портретной ориентации ждём, пока в окне появится начало полосы. */
+    @media (orientation: portrait) {
+      .landing {
+        --entry: 54%;
+        --runout: 155svh;
+      }
+    }
+
+    /* Полоса остаётся на экране, пока продолжается пробег после касания. */
+    .landing__stage {
+      --stage-height: 100dvh;
+      position: sticky;
+      top: 0;
+    }
+
+    .landing::after {
+      content: "";
+      display: block;
+      height: clamp(540px, var(--runout), 2000px);
+    }
+
+    .landing :is(.landing__roll, .landing__plane, .landing__shadow, .landing__title) {
+      animation-duration: auto;
+      animation-timeline: --arrival;
+      animation-range: entry var(--entry) contain 99%;
+    }
+  }
+
+  @supports not ((view-timeline-name: --arrival) and (animation-timeline: --arrival) and (animation-range: entry 18% contain 99%)) {
+    .landing__start { display: block; }
+
+    .landing__control {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      z-index: 1;
+      bottom: 6%;
+      left: 5%;
+      min-height: 44px;
+      padding: .6em 1em;
+      border-radius: .45em;
+      font-size: clamp(14px, 2.2cqw, 42px);
+      font-weight: 700;
+      color: var(--teal);
+      background: white;
+      cursor: pointer;
+    }
+
+    .landing__control:hover { background: var(--sun); }
+    .landing__start:focus-visible + label { outline: 3px solid var(--sun); outline-offset: 4px; }
+
+    .landing__start:checked + label span:first-child,
+    .landing__start:not(:checked) + label span:last-child { display: none; }
+
+    .landing__start:not(:checked) ~ .landing__title,
+    .landing__start:not(:checked) ~ .landing__roll,
+    .landing__start:not(:checked) ~ .landing__roll > * {
+      animation: none;
+    }
+
+    .landing__start:not(:checked) ~ .landing__title { opacity: 0; }
+    .landing__start:not(:checked) ~ .landing__roll {
+      transform: translate(0, 0);
+    }
+    .landing__start:not(:checked) ~ .landing__roll .landing__plane {
+      transform: translateY(-30%) rotate(-7deg);
+    }
+    .landing__start:not(:checked) ~ .landing__roll .landing__shadow {
+      transform: translateY(12%) scale(.86);
+      opacity: .14;
+    }
+  }
+}

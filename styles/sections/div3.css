@@ -1,0 +1,277 @@
+/* Три точки маршрута. Масштаб каждой карты задан относительно ширины плаката. */
+.route {
+  position: relative;
+  z-index: 1;
+  background-color: var(--teal);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.route::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.route__heading {
+  position: absolute;
+  z-index: 1;
+  color: #000;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.route__stop {
+  --drift: clamp(4px, .7cqw, 13px);
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Область нажатия неподвижна и охватывает весь ход иллюстрации. */
+.route__stop input {
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--drift)) 0;
+  width: 100%;
+  height: calc(100% + 2 * var(--drift));
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.route__stop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  animation: route-drift 4.8s ease-in-out -.8s infinite alternate;
+}
+
+.route__ship svg { animation-duration: 3.9s; animation-delay: -3.4s; }
+.route__shoal svg { animation-duration: 3.2s; animation-delay: -1.6s; }
+
+.route__stop input:focus-visible + svg {
+  outline: 3px dashed #111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--sun);
+  border-radius: 12%;
+}
+
+.route {
+  --unit: calc(100cqw / 1920);
+  aspect-ratio: 1920 / 1080;
+  background-image: url("../../assets/images/div3/map-desktop.svg");
+}
+
+.route::after {
+  top: calc(-99 * var(--unit));
+  background-image: url("../../assets/images/div3/clouds-desktop.svg");
+}
+
+.route__city {
+  left: calc(464 * var(--unit));
+  top: calc(391 * var(--unit));
+  width: calc(377 * var(--unit));
+}
+
+.route__ship {
+  left: calc(1327 * var(--unit));
+  top: calc(278 * var(--unit));
+  width: calc(324 * var(--unit));
+}
+
+.route__shoal {
+  left: calc(1115 * var(--unit));
+  top: calc(40 * var(--unit));
+  width: calc(352 * var(--unit));
+}
+
+.route__heading {
+  left: calc(1424 * var(--unit));
+  top: calc(945 * var(--unit));
+  font-size: calc(64 * var(--unit));
+  line-height: 1.297;
+}
+
+@media (max-width: 1100px) {
+  .route {
+    --unit: calc(100cqw / 834);
+    aspect-ratio: 834 / 744;
+    background-image: url("../../assets/images/div3/map-tablet.svg");
+  }
+
+  .route::after {
+    top: calc(-44 * var(--unit));
+    background-image: url("../../assets/images/div3/clouds-tablet.svg");
+  }
+
+  .route__city {
+    left: calc(78 * var(--unit));
+    top: calc(273 * var(--unit));
+    width: calc(246 * var(--unit));
+  }
+
+  .route__ship {
+    left: calc(530 * var(--unit));
+    top: calc(256 * var(--unit));
+    width: calc(234 * var(--unit));
+  }
+
+  .route__shoal {
+    left: calc(419 * var(--unit));
+    top: calc(79 * var(--unit));
+    width: calc(235 * var(--unit));
+  }
+
+  .route__heading {
+    left: calc(510 * var(--unit));
+    top: calc(655 * var(--unit));
+    font-size: calc(41 * var(--unit));
+    line-height: 1.268;
+    letter-spacing: -.03em;
+  }
+}
+
+@media (max-width: 600px) {
+  .route {
+    --unit: calc(100cqw / 375);
+    aspect-ratio: 375 / 562;
+    background-image: url("../../assets/images/div3/map-phone.svg");
+  }
+
+  .route::after {
+    top: calc(-31 * var(--unit));
+    background-image: url("../../assets/images/div3/clouds-phone.svg");
+  }
+
+  .route__city {
+    left: calc(21 * var(--unit));
+    top: calc(251 * var(--unit));
+    width: calc(141 * var(--unit));
+  }
+
+  .route__ship {
+    left: calc(220 * var(--unit));
+    top: calc(181 * var(--unit));
+    width: calc(143 * var(--unit));
+  }
+
+  .route__shoal {
+    left: calc(120 * var(--unit));
+    top: calc(46 * var(--unit));
+    width: calc(141 * var(--unit));
+  }
+
+  .route__heading {
+    left: calc(188 * var(--unit));
+    top: calc(498 * var(--unit));
+    font-size: calc(25 * var(--unit));
+    line-height: 1.36;
+  }
+}
+
+@keyframes route-drift {
+  from { transform: translateY(calc(-1 * var(--drift))); }
+  to { transform: translateY(var(--drift)); }
+}
+
+/* :user-valid отличает повторное нажатие от начального пустого флажка.
+   Смена имени перезапускает анимацию даже при быстром повторном касании. */
+.route__city input:checked + svg { --reaction: route-lights; }
+.route__city input:user-valid:not(:checked) + svg { --reaction: route-lights-repeat; }
+.route__ship input:checked + svg { --reaction: route-sway; }
+.route__ship input:user-valid:not(:checked) + svg { --reaction: route-sway-repeat; }
+.route__shoal input:checked + svg { --reaction: route-leap; }
+.route__shoal input:user-valid:not(:checked) + svg { --reaction: route-leap-repeat; }
+
+.route__window {
+  --flash: #ece4bd;
+  animation: var(--reaction, none) 1.25s ease-in-out;
+}
+
+.route__window[fill="#ECE4BD"] { --flash: #5751c0; }
+.route__window:nth-child(2n) { animation-delay: .18s; }
+.route__window:nth-child(3n) { animation-duration: .94s; }
+.route__window:nth-child(5n) { animation-delay: .29s; }
+.route__window:nth-child(7n) { animation-delay: .09s; animation-duration: 1.43s; }
+
+@keyframes route-lights {
+  17%, 27%, 68%, 82% { fill: var(--flash); }
+  41% { fill: #242047; }
+}
+
+@keyframes route-lights-repeat {
+  17%, 27%, 68%, 82% { fill: var(--flash); }
+  41% { fill: #242047; }
+}
+
+.route__palm {
+  transform-box: fill-box;
+  transform-origin: 38% 100%;
+  animation: var(--reaction, none) 1.65s ease-in-out;
+}
+
+@keyframes route-sway {
+  15% { transform: rotate(17deg); }
+  36% { transform: rotate(-12deg); }
+  55% { transform: rotate(8deg); }
+  73% { transform: rotate(-4deg); }
+  88% { transform: rotate(2deg); }
+}
+
+@keyframes route-sway-repeat {
+  15% { transform: rotate(17deg); }
+  36% { transform: rotate(-12deg); }
+  55% { transform: rotate(8deg); }
+  73% { transform: rotate(-4deg); }
+  88% { transform: rotate(2deg); }
+}
+
+.route__fish {
+  --dir: 1;
+  --rise: -75%;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--reaction, none) .75s linear;
+}
+
+.route__fish:nth-of-type(1) { --dir: -1; --rise: -48%; animation-delay: .14s; }
+.route__fish:nth-of-type(2) { --rise: -126%; animation-delay: .74s; }
+.route__fish:nth-of-type(3) { animation-delay: .9s; }
+.route__fish:nth-of-type(4) { --rise: -210%; animation-delay: .42s; }
+.route__fish:nth-of-type(5) { --dir: -1; --rise: -140%; animation-delay: .58s; }
+.route__fish:nth-of-type(6) { --rise: -205%; }
+.route__fish:nth-of-type(7) { --dir: -1; animation-delay: 1.06s; }
+.route__fish:nth-of-type(8) { --rise: -160%; animation-delay: .28s; }
+
+@keyframes route-leap {
+  25% {
+    transform: translate(calc(14% * var(--dir)), calc(.75 * var(--rise))) rotate(calc(-16deg * var(--dir)));
+    animation-timing-function: ease-out;
+  }
+  50% { transform: translate(0, var(--rise)); animation-timing-function: ease-in; }
+  75% { transform: translate(calc(-14% * var(--dir)), calc(.75 * var(--rise))) rotate(calc(16deg * var(--dir))); }
+}
+
+@keyframes route-leap-repeat {
+  25% {
+    transform: translate(calc(14% * var(--dir)), calc(.75 * var(--rise))) rotate(calc(-16deg * var(--dir)));
+    animation-timing-function: ease-out;
+  }
+  50% { transform: translate(0, var(--rise)); animation-timing-function: ease-in; }
+  75% { transform: translate(calc(-14% * var(--dir)), calc(.75 * var(--rise))) rotate(calc(16deg * var(--dir))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route__stop svg, .route__window, .route__palm, .route__fish { animation: none; }
+  .route__stop input:active + svg { filter: brightness(1.2); }
+}
